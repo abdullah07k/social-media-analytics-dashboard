@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Audience</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-nav">
+                <div class="nav-left">
+                    <h1>Dashboard Overview</h1>
+                </div>
+                <div class="nav-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Summary Metric Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon followers">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Total Followers</h3>
+                            <p class="metric-value">124,589</p>
+                            <p class="metric-change positive">
+                                <i class="fas fa-arrow-up"></i> 12.5% this month
+                            </p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon engagement">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Engagement Rate</h3>
+                            <p class="metric-value">6.8%</p>
+                            <p class="metric-change positive">
+                                <i class="fas fa-arrow-up"></i> 2.3% this week
+                            </p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon impressions">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Total Impressions</h3>
+                            <p class="metric-value">2.4M</p>
+                            <p class="metric-change negative">
+                                <i class="fas fa-arrow-down"></i> 1.2% this month
+                            </p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon growth">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Growth Rate</h3>
+                            <p class="metric-value">+3,421</p>
+                            <p class="metric-change positive">
+                                <i class="fas fa-arrow-up"></i> 8.7% this month
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Container -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h2>Follower Growth</h2>
+                            <div class="chart-actions">
+                                <button class="chart-btn active">Week</button>
+                                <button class="chart-btn">Month</button>
+                                <button class="chart-btn">Year</button>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="followerChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h2>Engagement Overview</h2>
+                            <div class="chart-actions">
+                                <button class="chart-btn active">Week</button>
+                                <button class="chart-btn">Month</button>
+                                <button class="chart-btn">Year</button>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="engagementChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Stats Row -->
+                <div class="additional-stats">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Top Performing Content</h3>
+                        </div>
+                        <div class="stat-list">
+                            <div class="stat-item">
+                                <span class="stat-rank">1</span>
+                                <div class="stat-details">
+                                    <p class="stat-title">Product Launch Campaign</p>
+                                    <p class="stat-meta">45.2K impressions</p>
+                                </div>
+                                <span class="stat-value">+24%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-rank">2</span>
+                                <div class="stat-details">
+                                    <p class="stat-title">Customer Testimonial</p>
+                                    <p class="stat-meta">38.7K impressions</p>
+                                </div>
+                                <span class="stat-value">+18%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-rank">3</span>
+                                <div class="stat-details">
+                                    <p class="stat-title">Behind the Scenes</p>
+                                    <p class="stat-meta">32.1K impressions</p>
+                                </div>
+                                <span class="stat-value">+15%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Platform Distribution</h3>
+                        </div>
+                        <div class="platform-stats">
+                            <div class="platform-item">
+                                <div class="platform-icon facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </div>
+                                <div class="platform-info">
+                                    <span class="platform-name">Facebook</span>
+                                    <span class="platform-value">45,200</span>
+                                </div>
+                                <div class="platform-bar">
+                                    <div class="platform-progress" style="width: 65%"></div>
+                                </div>
+                            </div>
+                            <div class="platform-item">
+                                <div class="platform-icon twitter">
+                                    <i class="fab fa-twitter"></i>
+                                </div>
+                                <div class="platform-info">
+                                    <span class="platform-name">Twitter</span>
+                                    <span class="platform-value">32,400</span>
+                                </div>
+                                <div class="platform-bar">
+                                    <div class="platform-progress" style="width: 48%"></div>
+                                </div>
+                            </div>
+                            <div class="platform-item">
+                                <div class="platform-icon instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </div>
+                                <div class="platform-info">
+                                    <span class="platform-name">Instagram</span>
+                                    <span class="platform-value">28,900</span>
+                                </div>
+                                <div class="platform-bar">
+                                    <div class="platform-progress" style="width: 72%"></div>
+                                </div>
+                            </div>
+                            <div class="platform-item">
+                                <div class="platform-icon linkedin">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </div>
+                                <div class="platform-info">
+                                    <span class="platform-name">LinkedIn</span>
+                                    <span class="platform-value">18,089</span>
+                                </div>
+                                <div class="platform-bar">
+                                    <div class="platform-progress" style="width: 35%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="public/app.js"></script>
+</body>
+</html>
